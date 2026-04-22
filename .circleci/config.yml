@@ -1,0 +1,34 @@
+version: 2.1
+
+jobs:
+  test:
+    docker:
+      - image: cimg/node:20.10
+
+    steps:
+      - checkout
+
+      - run:
+          name: Install dependencies
+          command: npm install
+
+      - run:
+          name: Start app
+          command: |
+            node app.js &
+            sleep 5
+
+      - run:
+          name: Run Testim
+          command: |
+            npx @testim/testim-cli \
+            --token $TESTIM_TOKEN \
+            --project $TESTIM_PROJECT \
+            --grid "Testim-HA-Grid"
+
+workflows:
+  version: 2
+  test-workflow:
+    jobs:
+      - test
+
